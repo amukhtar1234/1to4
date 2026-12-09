@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { site, services, work, stats, sectors, rotating, layers, trusted, ventures, wa } from '@/lib/site';
 import { WorkCard, CtaBand } from '@/components/ui';
 import Rotator from '@/components/Rotator';
@@ -70,10 +71,19 @@ export default function Home() {
         <p className="lead" data-reveal>Group businesses and client sites we build, host, and support — live on the web.</p>
         <div className="grid" style={{ marginTop: '2rem' }}>{ventures.map((v, i) => (
           <article key={v.id} className="card" data-reveal style={{ '--d': `${i * 0.08}s` }}>
-            <div className="row" style={{ gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
-              <span className="badge s-Completed">Live</span>
-              <a href={v.url} target="_blank" rel="noopener noreferrer" className="hl" style={{ marginLeft: 'auto' }}>{v.name}</a>
-            </div>
+            {v.thumb && (
+              <div className="row" style={{ gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
+                <Image src={v.thumb} alt={`${v.name} preview`} width={120} height={90} style={{ borderRadius: '8px', border: '1px solid var(--line)', objectFit: 'cover' }} />
+                <span className="badge s-Completed">Live</span>
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="hl" style={{ marginLeft: 'auto' }}>{v.name}</a>
+              </div>
+            )}
+            {!v.thumb && (
+              <div className="row" style={{ gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
+                <span className="badge s-Completed">Live</span>
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="hl" style={{ marginLeft: 'auto' }}>{v.name}</a>
+              </div>
+            )}
             <h3>{v.tagline}</h3>
             <p>{v.description}</p>
             <div className="tags">{v.tags.map((t) => <span key={t}>{t}</span>)}</div>

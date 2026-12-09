@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060A11" />
+      <stop offset="100%" stop-color="#0A111D" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22B8F0" />
+      <stop offset="100%" stop-color="#F5A524" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)" rx="12" />
+  <!-- Browser chrome -->
+  <rect x="16" y="16" width="368" height="32" rx="6" fill="#0F1829" />
+  <circle cx="28" cy="32" r="3" fill="#ef4444" />
+  <circle cx="38" cy="32" r="3" fill="#F5A524" />
+  <circle cx="48" cy="32" r="3" fill="#34D399" />
+  <text x="70" y="30" font-family="system-ui,sans-serif" font-size="12" fill="#93A6C4">abdulgeee-textiles.web.app</text>
+  <!-- Hero -->
+  <rect x="40" y="70" width="320" height="120" rx="8" fill="#0F1829" />
+  <text x="56" y="100" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#EAF2FF" letter-spacing="0.04em">Abdulgeee Textiles</text>
+  <text x="56" y="124" font-family="system-ui,sans-serif" font-size="13" fill="#93A6C4">Wholesale &amp; Bespoke Textiles</text>
+  <text x="56" y="148" font-family="system-ui,sans-serif" font-size="13" fill="#93A6C4">Kantin Kwari Market, Kano</text>
+  <rect x="56" y="168" width="120" height="4" rx="2" fill="#22B8F0" />
+  <rect x="56" y="178" width="200" height="4" rx="2" fill="rgba(34,184,240,.3)" />
+  <!-- Product grid -->
+  <rect x="40" y="200" width="320" height="70" rx="8" fill="#0F1829" />
+  <rect x="56" y="216" width="90" height="40" rx="4" fill="#1A2436" />
+  <rect x="156" y="216" width="90" height="40" rx="4" fill="#1A2436" />
+  <rect x="256" y="216" width="90" height="40" rx="4" fill="#1A2436" />
+  <rect x="56" y="266" width="90" height="4" rx="2" fill="#22B8F0" />
+  <rect x="156" y="266" width="90" height="4" rx="2" fill="#22B8F0" />
+  <rect x="256" y="266" width="90" height="4" rx="2" fill="#22B8F0" />
+  <!-- Accent corner -->
+  <rect x="340" y="240" width="44" height="44" rx="8" fill="url(#accent)" opacity=".15" />
+  <text x="350" y="268" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#22B8F0" text-anchor="middle">LIVE</text>
+</svg>
