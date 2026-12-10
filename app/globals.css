@@ -16,7 +16,7 @@ h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.1;letter-spacing:-.0
 .muted{color:var(--muted)}.hl{color:var(--accent)}
 .txt-grad{background:linear-gradient(90deg,var(--accent),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
 #prog{position:fixed;top:0;left:0;height:3px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--accent),var(--amber));z-index:1100}
-header{position:fixed;inset:0 0 auto;z-index:1000;height:68px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:1000;height:64px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--bg)) 0%,color-mix(in srgb,var(--bg) 95%,transparent) 100%);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 15%,transparent),0 4px 24px -8px rgba(0,0,0,.4)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:100%;gap:1rem}
 .logo{font:800 1.1rem var(--d);letter-spacing:.04em;white-space:nowrap}.logo b{color:var(--accent)}.logo i{font-style:normal;font-weight:400;color:var(--muted)}
 nav ul{display:flex;gap:1.4rem;align-items:center}
@@ -29,8 +29,8 @@ nav a[aria-current=page]:not(.btn){box-shadow:0 2px 0 var(--accent);padding-bott
 .btn-p{background:var(--accent);color:var(--accent-ink)}.btn-p:hover{filter:brightness(1.12)}
 .btn-o{border-color:var(--line);color:var(--text)}.btn-o:hover{border-color:var(--accent);color:var(--accent)}
 .row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-main{padding-top:68px}
-.hero{position:relative;padding:100px 0 90px;overflow:hidden}
+main{padding-top:64px}
+.hero{position:relative;padding:80px 0 90px;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%);animation:drift 24s linear infinite}
 .hero::after{content:'';position:absolute;width:520px;height:520px;right:-120px;top:-120px;background:radial-gradient(circle,var(--glow),transparent 65%);animation:float 9s ease-in-out infinite}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
@@ -78,7 +78,7 @@ form{display:grid;gap:1rem}label{font-size:.85rem;font-weight:600}
 input,select,textarea{width:100%;margin-top:.35rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.75rem;font:inherit}input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 @media(max-width:900px){.stick{position:static}.hero .wrap,.svc,.two{grid-template-columns:1fr;gap:1.5rem}.fg{grid-template-columns:1fr 1fr}.sec{padding:64px 0}.hero{padding:70px 0}}
-@media(max-width:900px){.burger{display:grid}nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);padding:1rem 5%;border-bottom:1px solid var(--line)}nav ul.open{display:flex}nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav a[aria-current=page]:not(.btn){box-shadow:none}}
+@media(max-width:900px){.burger{display:grid}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--bg2)) 0%,var(--bg2) 100%);padding:1rem 5%;border-bottom:1px solid var(--line);box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}nav ul.open{display:flex}nav li a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}nav a[aria-current=page]:not(.btn){box-shadow:none}}
 @media(max-width:560px){.fg{grid-template-columns:1fr}.fab span{display:none}}
 
 .venture-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}

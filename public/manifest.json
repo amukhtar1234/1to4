@@ -1,0 +1,18 @@
+{
+  "name": "1 TO 4 LIMITED",
+  "short_name": "1 to 4 Limited",
+  "description": "Technology solutions for business in Nigeria",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060A11",
+  "theme_color": "#060A11",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
