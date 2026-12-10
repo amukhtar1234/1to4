@@ -2,10 +2,16 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-async function captureVentureThumb() {
-  const url = 'https://abdulgeee-textiles.web.app';
+const ventures = [
+  { id: 'abdulgeee', url: 'https://abdulgeee-textiles.web.app', name: 'Abdulgeee Textiles' },
+  { id: 'lahloh', url: 'https://lahloh-dynamic.web.app', name: 'Lahloh Dynamic' },
+  { id: 'aztextiles', url: 'https://aztextiles1.web.app', name: 'AZ Textiles' },
+  { id: 'shafawali', url: 'https://shafawali.web.app', name: 'Shafa Wali' },
+];
+
+async function captureVentureThumb(venture) {
   const outputDir = path.join(__dirname, '..', 'public', 'ventures');
-  const outputPath = path.join(outputDir, 'abdulgeee-live.png');
+  const outputPath = path.join(outputDir, `${venture.id}-live.png`);
 
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
@@ -20,8 +26,9 @@ async function captureVentureThumb() {
   const page = await context.newPage();
 
   try {
-    console.log(`Loading ${url} in dark mode...`);
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+    console.log(`Loading ${venture.name} (${venture.url}) in dark mode...`);
+    // Use domcontentloaded instead of networkidle for faster loading, with longer timeout
+    await page.goto(venture.url, { waitUntil: 'domcontentloaded', timeout: 120000 });
     
     // Force dark mode via CSS in case the site respects prefers-color-scheme
     await page.addStyleTag({
@@ -33,10 +40,13 @@ async function captureVentureThumb() {
       `
     });
     
+    // Wait for network to settle
+    await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
+    
     // Wait a bit for any animations/loading
     await page.waitForTimeout(3000);
     
-    console.log('Capturing screenshot...');
+    console.log(`Capturing screenshot for ${venture.name}...`);
     await page.screenshot({
       path: outputPath,
       fullPage: false,
@@ -45,11 +55,17 @@ async function captureVentureThumb() {
     
     console.log(`Screenshot saved to ${outputPath}`);
   } catch (error) {
-    console.error('Error capturing screenshot:', error);
-    process.exit(1);
+    console.error(`Error capturing screenshot for ${venture.name}:`, error.message);
   } finally {
     await browser.close();
   }
 }
 
-captureVentureThumb();
+async function main() {
+  for (const venture of ventures) {
+    await captureVentureThumb(venture);
+  }
+  console.log('All screenshots captured!');
+}
+
+main();
