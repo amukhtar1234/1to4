@@ -7,6 +7,9 @@ const ventures = [
   { id: 'lahloh', url: 'https://lahloh-dynamic.web.app', name: 'Lahloh Dynamic' },
   { id: 'aztextiles', url: 'https://aztextiles1.web.app', name: 'AZ Textiles' },
   { id: 'shafawali', url: 'https://shafawali.web.app', name: 'Shafa Wali' },
+  { id: 'flt-deco', url: 'https://flt-deco-top-dynamic.web.app', name: 'Dan Magouza Déco' },
+  { id: 'jumbojets', url: 'https://jumbo-jet-leasing.web.app', name: 'Jumbo Jets' },
+  { id: 'ibnbawa', url: 'https://ibnbawa.web.app', name: 'ibnbawa' },
 ];
 
 async function captureVentureThumb(venture) {
