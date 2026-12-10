@@ -12,14 +12,26 @@ async function captureVentureThumb() {
   }
 
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({
+  const context = await browser.newContext({
     viewport: { width: 1200, height: 800 },
     deviceScaleFactor: 2,
+    colorScheme: 'dark',
   });
+  const page = await context.newPage();
 
   try {
-    console.log(`Loading ${url}...`);
+    console.log(`Loading ${url} in dark mode...`);
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+    
+    // Force dark mode via CSS in case the site respects prefers-color-scheme
+    await page.addStyleTag({
+      content: `
+        @media (prefers-color-scheme: dark) {
+          :root { color-scheme: dark; }
+        }
+        html { color-scheme: dark; }
+      `
+    });
     
     // Wait a bit for any animations/loading
     await page.waitForTimeout(3000);
