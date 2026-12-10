@@ -41,7 +41,9 @@ export default function VentureCard({ v, i }) {
         <h3>{v.tagline}</h3>
         <p>{v.description}</p>
         <div className="venture-tags">{v.tags.map((t) => <span key={t}>{t}</span>)}</div>
-        <a className="btn btn-p" href={v.url} target="_blank" rel="noopener noreferrer">Visit site →</a>
+        <div className="venture-actions">
+          <a className="btn btn-p" href={v.url} target="_blank" rel="noopener noreferrer">Visit site →</a>
+        </div>
       </div>
     </article>
   );
