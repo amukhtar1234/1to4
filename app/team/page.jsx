@@ -2,6 +2,16 @@ import { PageHero, CtaBand } from '@/components/ui';
 import { team } from '@/lib/site';
 export const metadata = { title: 'Team', description: 'Meet the practitioners, engineers, advisors and operators behind 1 to 4 Limited.', alternates: { canonical: '/team' } };
 
+function Bio({ bio }) {
+  return (
+    <>
+      {bio.split('\n\n').map((paragraph, i) => (
+        <p key={i}>{paragraph}</p>
+      ))}
+    </>
+  );
+}
+
 export default function Team() {
   return (
     <>
@@ -12,7 +22,7 @@ export default function Team() {
           <div className="grid" style={{ marginTop: '1rem' }}>{g.people.map((p, i) => (
             <article key={p.name} className="card" data-reveal style={{ '--d': `${(i % 3) * 0.1}s` }}>
               <div className="person"><div className="avatar">{p.ini}</div><div><strong>{p.name}</strong><small>{p.role}</small></div></div>
-              <p>{p.bio}</p><div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div></article>))}</div>
+              <Bio bio={p.bio} /><div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div></article>))}</div>
         </div></section>
       ))}
       <CtaBand title="Want to work with us?" />

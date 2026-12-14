@@ -5,11 +5,11 @@ import { site, stats } from '@/lib/site';
 export const metadata = { title: 'About', description: 'About 1 to 4 Limited, a Kano-based multi-sector technology company built on hands-on IT work, delivering systems for institutions and enterprises.', alternates: { canonical: '/about' } };
 
 const story = [
-  ['Foundation', 'Repair & procurement roots', 'Our founder, Abdullahi Mukhtar, began as a hands-on computer and phone repair technician, building product knowledge, supplier contacts and a reputation for solving problems others could not.'],
-  ['Growth', 'Computer business centre', 'The repair background grew into a computer business centre in Kano: a hub for digital services, hardware sales and community computing support.'],
-  ['First major contract', 'School of Hygiene, Kano State', 'We became official IT service provider to Kano State College of Health Sciences and Technology: school portal, computers and a fully networked ICT laboratory, delivered end to end.'],
-  ['National reach', 'Federal & private sector', 'Platform work for the Office of the Speaker, House of Representatives, and 50-computer procurement for a petroleum company, enabled by our Lagos supplier network.'],
-  ['Now', 'Building the next phase', 'Business-management systems, a real estate and tenant platform in development, an AI rainfall prediction system completed, an e-commerce channel launching and a team of 10+ professionals.'],
+  ['01', 'Technical Foundations', '1 to 4 Limited grew from practical experience in computer systems, IT services, hardware solutions and technical problem-solving. These foundations established our understanding of the technology infrastructure and operational systems that organisations depend on.'],
+  ['02', 'Institutional Technology Delivery', 'We expanded into institutional technology projects, developing experience in digital platforms, computer infrastructure, networking and integrated ICT environments.\n\nA significant part of this experience has involved our technical partnership with the School of Hygiene in Kano, including work around its school portal, computing facilities and networked ICT laboratory.'],
+  ['03', 'Enterprise Technology & Procurement', 'Our engagements have expanded across academic institutions, offices and private-sector organisations. We have undertaken technology supply and procurement projects involving computing equipment and related IT infrastructure, supporting organisations with their technology requirements.\n\nOur experience includes coordinating requirements, equipment sourcing and technology delivery across different organisational environments.'],
+  ['04', 'Software Engineering & Digital Solutions', 'Building on our IT foundation, we have expanded into software engineering and digital product development.\n\nOur work and development focus include business management systems, custom applications, web platforms, operational software and data-driven technology initiatives.'],
+  ['05', 'The Next Phase', 'We continue to strengthen our technical capabilities, build practical software solutions and develop the expertise required to serve businesses and institutions more effectively.\n\nOur direction is clear: build reliable technology that solves business problems and creates lasting value.'],
 ];
 const values = [['Delivery first', 'We measure our worth by what we finish. Every project has a clear scope and we see it through.'], ['Real partnerships', 'Institutions trust us to act as an extension of their IT capacity, not just a supplier.'], ['Rooted locally', 'We understand Northern Nigerian institutions, supply chains and the way business is done.'], ['Building forward', 'We are honest about where we are and build every piece with the next phase in mind.']];
 
@@ -18,7 +18,8 @@ export default function About() {
     <>
       <PageHero eyebrow="About us" title="A practical technology company from Kano.">{site.short} is a registered Nigerian company helping businesses and institutions solve operational problems with technology, across multiple sectors.</PageHero>
       <section className="sec"><div className="wrap two">
-        <div><p className="eyebrow">Our journey</p><h2 className="h2">How we got here</h2>
+        <div><p className="eyebrow">OUR JOURNEY</p><h2 className="h2">From practical IT experience to building technology solutions.</h2>
+          <p className="lead" style={{ marginTop: '1rem', marginBottom: '2rem' }}>Our development has been shaped by hands-on technical experience, institutional partnerships and a growing commitment to delivering practical technology solutions for businesses and organisations.</p>
           <Timeline items={story} /></div>
         <div className="stick"><p className="eyebrow">How we operate</p><h2 className="h2">What drives us</h2>
           <div className="grid">{values.map(([t, d], i) => <div className="card" key={t} data-reveal style={{ '--d': `${i * 0.08}s` }}><h3>{t}</h3><p>{d}</p></div>)}</div>
