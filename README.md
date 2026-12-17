@@ -14,7 +14,7 @@ All text lives in `lib/site.js`: phones, stats, services, solutions, projects (w
 ## Deploy free on Vercel
 1. Push this folder to a GitHub repository.
 2. vercel.com > Add New > Project > import the repo (framework: Next.js, defaults are fine).
-3. Optional environment variables: NEXT_PUBLIC_SITE_URL=https://1to4.ng, NEXT_PUBLIC_EMAIL. WhatsApp defaults to 2347060486000 (change with NEXT_PUBLIC_WHATSAPP). Deploy.
+3. Optional environment variables: NEXT_PUBLIC_SITE_URL=https://www.1to4.ng, NEXT_PUBLIC_EMAIL. WhatsApp defaults to 2347060486000 (change with NEXT_PUBLIC_WHATSAPP). Deploy.
 4. Project > Settings > Domains > add `1to4.ng` and `www.1to4.ng`. Vercel shows the DNS records to create at your .ng registrar (usually an A record for the apex and a CNAME for www). Wait for verification; HTTPS is automatic.
 
 ## Notes
