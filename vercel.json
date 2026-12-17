@@ -4,5 +4,8 @@
   "installCommand": "npm install",
   "framework": "nextjs",
   "regions": ["iad1"],
-  "crons": []
+  "crons": [],
+  "redirects": [
+    { "source": "https://1to4.ng/:path*", "destination": "https://www.1to4.ng/:path*", "statusCode": 308 }
+  ]
 }
