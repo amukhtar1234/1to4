@@ -11,7 +11,19 @@ export const metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.short} | Technology Solutions for Business in Nigeria`, template: `%s | ${site.short}` },
   description: 'Multi-sector technology company in Kano, Nigeria: business-management systems, POS and inventory software, websites, custom software, AI and IT consulting.',
-  openGraph: { siteName: site.short, type: 'website', locale: 'en_NG', url: site.url },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
+  openGraph: {
+    siteName: site.short,
+    type: 'website',
+    locale: 'en_NG',
+    url: site.url,
+    title: `${site.short} | Technology Solutions for Business in Nigeria`,
+    description: 'Multi-sector technology company in Kano, Nigeria: business-management systems, POS and inventory software, websites, custom software, AI and IT consulting.',
+    images: [
+      { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: '1 to 4 Limited - Technology Solutions for Business in Nigeria' },
+    ],
+  },
+  twitter: { card: 'summary_large_image', site: '@1to4Limited', creator: '@1to4Limited' },
   alternates: { canonical: '/' },
 };
 export const viewport = { 
@@ -23,8 +35,7 @@ export const viewport = {
   initialScale: 1,
 };
 
-const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, slogan: site.slogan,
-  telephone: site.phones.map((p) => p[1]), address: { '@type': 'PostalAddress', addressLocality: 'Kano', addressCountry: 'NG' } };
+const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, url: site.url, telephone: site.phones[0][1], priceRange: '$$', address: { '@type': 'PostalAddress', streetAddress: 'Kano', addressLocality: 'Kano', addressRegion: 'Kano', postalCode: '', addressCountry: 'NG' }, geo: { '@type': 'GeoCoordinates', latitude: 12.0022, longitude: 8.5339 }, areaServed: { '@type': 'Place', name: 'Kano, Nigeria' }, description: 'Multi-sector technology company in Kano, Nigeria: business-management systems, POS and inventory software, websites, custom software, AI and IT consulting.', sameAs: [] };
 const boot = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'dark'}catch(e){document.documentElement.dataset.theme='dark'}document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pl'))document.documentElement.classList.add('nopl')}catch(e){}`;
 
 export default function RootLayout({ children }) {

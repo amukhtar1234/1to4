@@ -2,9 +2,12 @@ import { PageHero, CtaBand } from '@/components/ui';
 import { services, groupLines, wa } from '@/lib/site';
 export const metadata = { title: 'Services', description: 'Business software, website development, custom software, IT consulting, ICT infrastructure, hardware supply and agricultural consultancy from 1 to 4 Limited.', alternates: { canonical: '/services' } };
 
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.1to4.ng/' }, { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.1to4.ng/services' }] };
+
 export default function Services() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <PageHero eyebrow="Services" title="Technology services built around outcomes.">Four core service areas, backed by infrastructure, supply, agricultural and enterprise capabilities inside one group.</PageHero>
       <div className="wrap">
         {services.map((s) => (

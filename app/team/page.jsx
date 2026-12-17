@@ -2,6 +2,8 @@ import { PageHero, CtaBand } from '@/components/ui';
 import { team } from '@/lib/site';
 export const metadata = { title: 'Team', description: 'Meet the practitioners, engineers, advisors and operators behind 1 to 4 Limited.', alternates: { canonical: '/team' } };
 
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.1to4.ng/' }, { '@type': 'ListItem', position: 2, name: 'Team', item: 'https://www.1to4.ng/team' }] };
+
 function Bio({ bio }) {
   return (
     <>
@@ -15,6 +17,7 @@ function Bio({ bio }) {
 export default function Team() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <PageHero eyebrow="The people" title="A multi-disciplinary team of practitioners.">Each person here was chosen for what they can actually do, not just what they studied.</PageHero>
       {team.map((g, gi) => (
         <section key={g.group} className={`sec ${gi % 2 ? 'alt' : ''}`}><div className="wrap">

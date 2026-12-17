@@ -4,9 +4,12 @@ import Faq from '@/components/Faq';
 import { site, actions, wa } from '@/lib/site';
 export const metadata = { title: 'Contact', description: 'Call, WhatsApp or message 1 to 4 Limited in Kano, Nigeria about websites, business systems, software demos and IT consulting.', alternates: { canonical: '/contact' } };
 
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.1to4.ng/' }, { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://www.1to4.ng/contact' }] };
+
 export default function Contact() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <PageHero eyebrow="Contact" title="Let's talk about your business.">Call us, message on WhatsApp, or send the form. We give straight answers.</PageHero>
       <section className="sec"><div className="wrap two">
         <div data-reveal><h2 className="h2">Reach us directly</h2>
