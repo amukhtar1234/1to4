@@ -1,11 +1,26 @@
-import '@fontsource-variable/syne';
-import '@fontsource-variable/outfit';
+import { Syne, Outfit } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Effects from '@/components/Effects';
 import Preloader from '@/components/Preloader';
 import { site, wa } from '@/lib/site';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
+const syne = Syne({
+  variable: '--font-syne',
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '700', '800'],
+});
+
+const outfit = Outfit({
+  variable: '--font-outfit',
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+});
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -20,7 +35,7 @@ export const metadata = {
     title: `${site.short} | Technology Solutions for Business in Nigeria`,
     description: 'Multi-sector technology company in Kano, Nigeria: business-management systems, POS and inventory software, websites, custom software, AI and IT consulting.',
     images: [
-      { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: '1 to 4 Limited - Technology Solutions for Business in Nigeria' },
+      { url: '/opengraph-image', width: 1200, height: 630, alt: '1 to 4 Limited - Technology Solutions for Business in Nigeria' },
     ],
   },
   twitter: { card: 'summary_large_image', site: '@1to4Limited', creator: '@1to4Limited' },
@@ -40,7 +55,7 @@ const boot = `try{var t=localStorage.getItem('theme');document.documentElement.d
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${syne.variable} ${outfit.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="manifest" href="/manifest.json" />
@@ -62,6 +77,8 @@ export default function RootLayout({ children }) {
         <Footer />
         <a className="fab" href={wa('Hello 1 to 4 Limited, I have an enquiry.')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">💬 <span>WhatsApp us</span></a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

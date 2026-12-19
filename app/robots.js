@@ -1,2 +1,8 @@
 import { site } from '@/lib/site';
-export default function robots() { return { rules: { userAgent: '*', allow: '/' }, sitemap: `${site.url}/sitemap.xml` }; }
+export default function robots() { 
+  const isProduction = process.env.VERCEL_ENV === 'production';
+  if (!isProduction) {
+    return { rules: { userAgent: '*', disallow: '/' } };
+  }
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${site.url}/sitemap.xml` }; 
+}

@@ -10,6 +10,7 @@ import NetworkCanvas from '@/components/NetworkCanvas';
 import Showcase from '@/components/Showcase';
 import Story from '@/components/Story';
 import SectionRail from '@/components/SectionRail';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 const steps = [['01', 'Understand', 'We study how your business actually runs before proposing anything.'], ['02', 'Design', 'We agree scope, screens and data so nothing is a surprise.'], ['03', 'Build', 'We deliver in stages you can see and test along the way.'], ['04', 'Support', 'We train your team and stay available after launch.']];
 const rail = [['intro', 'Intro'], ['story', 'Why'], ['services', 'Services'], ['process', 'Process'], ['work', 'Work'], ['ecosystem', 'Ecosystem'], ['ventures', 'Ventures'], ['faq', 'FAQ']];
@@ -18,7 +19,7 @@ export default function Home() {
   return (
     <>
       <SectionRail items={rail} />
-      <section id="intro" className="hero"><NetworkCanvas /><div className="wrap">
+      <section id="intro" className="hero"><ErrorBoundary><NetworkCanvas /></ErrorBoundary><div className="wrap">
         <div>
           <p className="eyebrow" data-reveal>{site.tagline}</p>
           <h1 className="h1" data-reveal style={{ '--d': '.1s' }}>Technology solutions for <Rotator words={rotating} /></h1>
@@ -29,7 +30,7 @@ export default function Home() {
             <a className="btn btn-o" href={`tel:${site.phones[0][1]}`}>Call {site.phones[0][0]}</a>
           </div>
         </div>
-        <div data-reveal style={{ '--d': '.25s' }}><Showcase /></div>
+        <div data-reveal style={{ '--d': '.25s' }}><ErrorBoundary><Showcase /></ErrorBoundary></div>
       </div></section>
 
       <div className="marq" aria-hidden="true"><div>{[...sectors, ...sectors].map((s, i) => <span key={i}>{s}</span>)}</div></div>
@@ -44,19 +45,19 @@ export default function Home() {
 
       <section id="services" className="sec alt"><div className="wrap">
         <p className="eyebrow" data-reveal>What we do</p><h2 className="h2" data-reveal>Four core service areas</h2>
-        <div data-reveal><ServiceTabs items={services} /></div>
+        <div data-reveal><ErrorBoundary><ServiceTabs items={services} /></ErrorBoundary></div>
         <p className="muted" style={{ marginTop: '1.5rem' }}>Plus ICT infrastructure, hardware supply, agricultural consultancy and enterprise operations. <Link className="hl" href="/services#group">See all</Link></p>
       </div></section>
 
       <section id="process" className="sec"><div className="wrap two">
         <div className="stick"><p className="eyebrow" data-reveal>How we work</p><h2 className="h2" data-reveal>From problem to a working system</h2>
           <p className="lead" data-reveal>A simple, transparent process, so you always know what is being built and why.</p></div>
-        <Timeline items={steps} />
+        <ErrorBoundary><Timeline items={steps} /></ErrorBoundary>
       </div></section>
 
       <section id="work" className="sec alt"><div className="wrap">
         <p className="eyebrow" data-reveal>Track record</p><h2 className="h2" data-reveal>Selected projects</h2>
-        <div className="grid" style={{ marginTop: '2rem' }}>{[work[0], work[2], work[4]].map((w, i) => <WorkCard key={w.title} w={w} i={i} />)}</div>
+        <div className="grid" style={{ marginTop: '2rem' }}>{[work[0], work[2], work[4]].map((w, i) => <ErrorBoundary key={w.title}><WorkCard w={w} i={i} /></ErrorBoundary>)}</div>
         <div className="row"><Link className="btn btn-o" href="/portfolio">View all projects</Link></div>
       </div></section>
 
@@ -69,12 +70,12 @@ export default function Home() {
       <section id="ventures" className="sec alt"><div className="wrap">
         <p className="eyebrow" data-reveal>Digital ventures</p><h2 className="h2" data-reveal>Powered by 1 to 4</h2>
         <p className="lead" data-reveal>Group businesses and client sites we build, host, and support — live on the web.</p>
-        <div className="grid" style={{ marginTop: '2rem' }}>{ventures.map((v, i) => <VentureCard key={v.id} v={v} i={i} />)}</div>
+        <div className="grid" style={{ marginTop: '2rem' }}>{ventures.map((v, i) => <ErrorBoundary key={v.id}><VentureCard v={v} i={i} /></ErrorBoundary>)}</div>
       </div></section>
 
       <section id="faq" className="sec alt"><div className="wrap">
         <p className="eyebrow" data-reveal>Questions</p><h2 className="h2" data-reveal>Before you get in touch</h2>
-        <Faq />
+        <ErrorBoundary><Faq /></ErrorBoundary>
       </div></section>
       <CtaBand />
     </>
