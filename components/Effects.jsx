@@ -7,15 +7,16 @@ export default function Effects() {
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const count = (el) => {
-      const to = +el.dataset.count; if (calm) { el.firstChild.nodeValue = to; return; }
+      const to = +el.dataset.count; 
+      if (calm) { el.textContent = to; return; }
       const t0 = performance.now();
-      const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); el.firstChild.nodeValue = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; e.target.classList.add('in');
       e.target.querySelectorAll('[data-count]').forEach(count); if (e.target.dataset.count) count(e.target); io.unobserve(e.target);
-    }), { threshold: 0.15 });
+    }), { threshold: 0.05 });
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     const onScroll = () => document.documentElement.style.setProperty('--p', scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
     let last = null;

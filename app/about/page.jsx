@@ -4,6 +4,8 @@ import { PageHero, CtaBand } from '@/components/ui';
 import { site, stats } from '@/lib/site';
 export const metadata = { title: 'About', description: 'About 1 to 4 Limited, a Kano-based multi-sector technology company built on hands-on IT work, delivering systems for institutions and enterprises.', alternates: { canonical: '/about' } };
 
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.1to4.ng/' }, { '@type': 'ListItem', position: 2, name: 'About', item: 'https://www.1to4.ng/about' }] };
+
 const story = [
   ['01', 'Technical Foundations', '1 to 4 Limited grew from practical experience in computer systems, IT services, hardware solutions and technical problem-solving. These foundations established our understanding of the technology infrastructure and operational systems that organisations depend on.'],
   ['02', 'Institutional Technology Delivery', 'We expanded into institutional technology projects, developing experience in digital platforms, computer infrastructure, networking and integrated ICT environments.\n\nA significant part of this experience has involved our technical partnership with the School of Hygiene in Kano, including work around its school portal, computing facilities and networked ICT laboratory.'],
@@ -16,6 +18,7 @@ const values = [['Delivery first', 'We measure our worth by what we finish. Ever
 export default function About() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <PageHero eyebrow="About us" title="A practical technology company from Kano.">{site.short} is a registered Nigerian company helping businesses and institutions solve operational problems with technology, across multiple sectors.</PageHero>
       <section className="sec"><div className="wrap two">
         <div><p className="eyebrow">OUR JOURNEY</p><h2 className="h2">From practical IT experience to building technology solutions.</h2>

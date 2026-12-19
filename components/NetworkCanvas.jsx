@@ -31,9 +31,18 @@ export default function NetworkCanvas() {
       if (!calm && on) raf = requestAnimationFrame(draw);
     };
     const move = (e) => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+    const handleVisibility = () => {
+      if (document.hidden) {
+        on = false;
+        cancelAnimationFrame(raf);
+      } else if (!calm) {
+        on = true;
+        raf = requestAnimationFrame(draw);
+      }
+    };
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !calm) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } });
-    init(); draw(); io.observe(c); addEventListener('pointermove', move, { passive: true }); addEventListener('resize', init);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('pointermove', move); removeEventListener('resize', init); };
+    init(); draw(); io.observe(c); addEventListener('pointermove', move, { passive: true }); addEventListener('resize', init); document.addEventListener('visibilitychange', handleVisibility);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('pointermove', move); removeEventListener('resize', init); document.removeEventListener('visibilitychange', handleVisibility); };
   }, []);
   return <canvas ref={ref} className="net" aria-hidden="true" />;
 }

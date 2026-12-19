@@ -8,10 +8,22 @@ export default function Preloader() {
 
   useEffect(() => {
     setMounted(true);
+    // Check if already visited this session
+    const hasVisited = sessionStorage.getItem('pl');
+    if (hasVisited) { 
+      setOut(true); 
+      return; 
+    }
+    
     const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) { setOut(true); return; }
+    if (prefersReduced) { 
+      sessionStorage.setItem('pl', '1');
+      setOut(true); 
+      return; 
+    }
+    
     const t0 = performance.now(); let raf;
-    const tick = (t) => { const k = Math.min((t - t0) / 1100, 1); setN(Math.round(k * 100)); if (k < 1) raf = requestAnimationFrame(tick); else { setOut(true); } };
+    const tick = (t) => { const k = Math.min((t - t0) / 1100, 1); setN(Math.round(k * 100)); if (k < 1) raf = requestAnimationFrame(tick); else { sessionStorage.setItem('pl', '1'); setOut(true); } };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, []);
 
