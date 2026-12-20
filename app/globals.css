@@ -105,7 +105,8 @@ header.scrolled + main nav ul{background:linear-gradient(180deg,color-mix(in srg
 .hero h1{min-height:3.3em}.rot{display:block;animation:wordIn .55s ease both}
 @keyframes wordIn{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .stick{position:sticky;top:100px;align-self:start}
-.tl{position:relative;padding-left:2.6rem;margin-top:1.5rem}
+.tl{position:relative;padding-left:2.6rem;margin-top:1.5rem;padding-top:140px}
+@media(max-width:900px){.tl{padding-top:0}}
 .tl::before,.tl::after{content:'';position:absolute;left:8px;top:6px;width:2px;border-radius:2px}
 .tl::before{bottom:6px;background:var(--line)}.tl::after{height:calc((100% - 12px)*var(--p,0));background:linear-gradient(var(--accent),var(--amber))}
 .tl li{position:relative;padding-bottom:2.2rem}.tl li:last-child{padding-bottom:0}
